@@ -1,0 +1,29 @@
+{
+  "name": "search-console-wrapped",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A 45-second Wrapped film of your site's year on Google, from your Search Console data: first click, best month, best day, top searches and pages, what you launched.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "wrapped": "./bin/wrapped.mjs"
+  },
+  "exports": {
+    "./stats": "./lib/stats.mjs",
+    "./names": "./lib/names.mjs",
+    "./launches": "./lib/launches.mjs",
+    "./sources/crawl82": "./lib/sources/crawl82.mjs",
+    "./sources/gsc-api": "./lib/sources/gsc-api.mjs",
+    "./sources/gsc-export": "./lib/sources/gsc-export.mjs",
+    "./render": "./lib/render/render.mjs"
+  },
+  "scripts": {
+    "wrapped": "node bin/wrapped.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node bin/wrapped.mjs check examples/wrapped.json --offline --sheet docs/example-sheet.jpg",
+    "example": "node examples/make-example.mjs"
+  }
+}

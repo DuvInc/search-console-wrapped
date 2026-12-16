@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Google Search Console Wrapped</title>
+<script src="assets/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="film.css" />
+</head>
+<body>
+<!-- The renderer injects window.WRAPPED (wrapped.json), window.ASSETS ({ icon, gsc }: data URLs or null) and
+     window.__driven before any script runs, waits for window.__ready, then seeks window.__timelines.main frame by
+     frame. Opened by hand, the page plays the example in examples/wrapped.js. -->
+<div id="root">
+  <section id="film">
+    <canvas id="field" width="270" height="480"></canvas>
+    <div class="shot" id="s-open"></div>
+    <div class="shot" id="s-first"></div>
+    <div class="shot" id="s-months"></div>
+    <div class="shot" id="s-month"></div>
+    <div class="shot" id="s-day"></div>
+    <div class="shot" id="s-searches"></div>
+    <div class="shot" id="s-pages"></div>
+    <div class="shot" id="s-shipped"></div>
+    <div class="shot" id="s-end"></div>
+    <div id="chrome"><div id="bars"></div><div id="who"></div><div id="brand"></div></div>
+    <div id="blob"></div>
+    <div id="flash"></div>
+    <div id="grain"></div>
+  </section>
+</div>
+<script src="timing.js"></script>
+<script src="pxl.js"></script>
+<script src="kit.js"></script>
+<script src="film.js"></script>
+<script src="fin.js"></script>
+<script>
+  (async () => {
+    try {
+      // opened by hand in a browser: the invented example, played in real time (no sound)
+      if (!window.WRAPPED) await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = '../examples/wrapped.js'; s.onload = ok; s.onerror = () => ko(new Error('no window.WRAPPED: render with bin/wrapped.mjs')); document.head.appendChild(s); });
+      await Promise.all(['900 100px Archivo', '500 40px "IBM Plex Mono"', '400 40px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
+      buildFilm(window.WRAPPED, window.ASSETS || {});
+      startClock();
+      await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
+      window.__ready = true;
+      if (!window.__driven) { const fit = () => { document.body.style.zoom = Math.min(innerWidth / 1080, innerHeight / 1920); }; fit(); addEventListener('resize', fit); window.__timelines.main.repeat(-1).play(0); }
+    } catch (e) { window.__error = String(e && e.stack || e); console.error(e); }
+  })();
+</script>
+</body>
+</html>

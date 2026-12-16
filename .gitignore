@@ -1,0 +1,22 @@
+node_modules/
+.DS_Store
+
+# A token for the Search Console API reads a real account.
+.env
+.env.*
+!.env.example
+
+# What `wrapped` writes: your Search Console data, your film. They describe a
+# real site's traffic, so they never belong in this repository. Keep them on
+# your machine, or point --out somewhere outside.
+wrapped-*/
+data.json
+wrapped.json
+sheet.jpg
+*.mp4
+!examples/*.json
+
+# Editor and agent tooling. The skill lives in `skills/`, which is committed.
+.vscode/
+.idea/
+.claude/

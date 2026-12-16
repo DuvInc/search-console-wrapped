@@ -1,0 +1,34 @@
+name: Bug report
+description: Something does not work the way this repository says it does.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got. For a layout problem, attach the contact sheet from `wrapped check`.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: The part of wrapped.json that is wrong, if any
+      description: >
+        A few fields are usually enough (a page name, a search, a label). Replace
+        anything you would not post publicly. Never attach a full data.json of a
+        site that is not yours.
+      render: json
+  - type: input
+    id: versions
+    attributes:
+      label: Commit, Node version, OS, Chrome version, source (crawl82, gsc-api, export)
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before filing
+      options:
+        - label: My paste contains no access token.
+          required: true
