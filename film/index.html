@@ -32,6 +32,7 @@
 <script src="timing.js"></script>
 <script src="pxl.js"></script>
 <script src="kit.js"></script>
+<script src="icon.js"></script>
 <script src="film.js"></script>
 <script src="fin.js"></script>
 <script>
@@ -40,7 +41,9 @@
       // opened by hand in a browser: the invented example, played in real time (no sound)
       if (!window.WRAPPED) await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = '../examples/wrapped.js'; s.onload = ok; s.onerror = () => ko(new Error('no window.WRAPPED: render with bin/wrapped.mjs')); document.head.appendChild(s); });
       await Promise.all(['900 100px Archivo', '500 40px "IBM Plex Mono"', '400 40px "IBM Plex Mono"'].map((f) => document.fonts.load(f)));
-      buildFilm(window.WRAPPED, window.ASSETS || {});
+      const assets = { ...window.ASSETS };
+      if (assets.icon) assets.icon = await tidyIcon(assets.icon);
+      buildFilm(window.WRAPPED, assets);
       startClock();
       await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
       window.__ready = true;

@@ -26,7 +26,7 @@ lib/sources/gsc-export.mjs the only file that reads a Performance report export 
 lib/render/chrome.mjs     headless Chrome over the DevTools Protocol, Node's own WebSocket
 lib/render/audio.mjs      the sounds of the cues, synthesized and seeded, mixed over the score
 lib/render/render.mjs     frames, layout check, contact sheet, MP4
-film/                     the film: index.html, film.js (scenes), film.css, timing.js (the clock), kit.js, pxl.js, fin.js
+film/                     the film: index.html, film.js (scenes), film.css, timing.js (the clock), kit.js, pxl.js, fin.js, icon.js (crops and centres the site's icon)
 examples/                 an invented site, example.com: data.json, wrapped.json, wrapped.js, releases.json
 test/                     node:test, no network, no key, no cost
 skills/search-console-wrapped/SKILL.md   the procedure, for an agent making someone's film

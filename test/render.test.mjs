@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { SR, mix, synth } from '../lib/render/audio.mjs';
 import { findChrome } from '../lib/render/chrome.mjs';
-import { loadAssets } from '../lib/render/render.mjs';
+import { declaredIcon, loadAssets } from '../lib/render/render.mjs';
 import { defaultYear } from '../bin/wrapped.mjs';
 
 test('the sounds are seeded: same cues, same soundtrack', () => {
@@ -44,7 +44,7 @@ test('loadAssets keeps only images, and falls back to the favicon service', asyn
   const a = await loadAssets('example.com', { fetchImpl });
   assert.match(a.icon, /^data:image\/png;base64,/);
   assert.match(a.gsc, /^data:image\/png;base64,/);
-  assert.equal(seen.length, 3);
+  assert.equal(seen.length, 4);
 });
 
 test('defaultYear: the year, or last year early in January', () => {
@@ -56,4 +56,15 @@ test('defaultYear: the year, or last year early in January', () => {
 test('loadAssets refuses an image type it does not know: the header goes into a data URL', async () => {
   const fetchImpl = async () => ({ ok: true, headers: new Map([['content-type', 'image/png" onerror="x']]), arrayBuffer: async () => new Uint8Array(200).buffer });
   assert.deepEqual(await loadAssets('example.com', { fetchImpl }), { icon: null, gsc: null });
+});
+
+test('declaredIcon: the SVG the page declares, before a PNG and before Google', async () => {
+  const seen = [], file = (type, body) => ({ ok: true, url: '', headers: new Map([['content-type', type]]), text: async () => body, arrayBuffer: async () => new Uint8Array(200).buffer });
+  const site = (html) => async (url) => { seen.push(url); return url === 'https://example.com/' ? file('text/html; charset=utf-8', html) : file(url.endsWith('.svg') ? 'image/svg+xml' : 'image/png', ''); };
+  const png = '<link rel="icon" sizes="32x32" href="/s.png"><link href="/l.png?a=1&amp;b=2" sizes="192x192" rel="shortcut icon">';
+  assert.match(await declaredIcon('example.com', site(`${png}<link rel=icon type="image/svg+xml" href=/i.svg>`)), /^data:image\/svg\+xml/);
+  assert.equal(seen.at(-1), 'https://example.com/i.svg');
+  assert.match(await declaredIcon('example.com', site(png)), /^data:image\/png/);
+  assert.equal(seen.at(-1), 'https://example.com/l.png?a=1&b=2');
+  assert.equal(await declaredIcon('example.com', site('<link rel="icon" href="javascript:alert(1)//x.svg"><link rel="icon" sizes="16x16" href="/s.png">')), null);
 });
