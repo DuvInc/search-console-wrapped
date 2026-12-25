@@ -141,7 +141,7 @@ To change the look, edit `film/film.js` (the scenes) and `film/film.css`. Keep t
 | Reading with Crawl82 | no credits (SQL reads are not billed); a Crawl82 plan is needed to have the site and its history there |
 | Reading with the API or an export | free |
 | Stats, check, render | free, on your machine |
-| Network during render | two pictures: your site's icon (from your site, else Google's favicon service) and the Search Console logo. `--offline` skips both |
+| Network during render | two pictures: your site's icon (the one its home page declares, else Google's favicon service) and the Search Console logo. `--offline` skips both |
 
 ## What this is not
 
